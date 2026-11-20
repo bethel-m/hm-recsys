@@ -1,0 +1,20 @@
+up:      ; docker compose up -d
+down:    ; docker compose down
+test:    ; uv run pytest
+lint:    ; uv run ruff check . && uv run ruff format --check .
+
+
+
+
+#download the datasets used
+COMPETITION = h-and-m-personalized-fashion-recommendations
+RAW_DIR = data/raw
+FILES = transactions_train.csv customers.csv articles.csv
+
+.PHONY: download-data
+
+download-data:
+	mkdir -p $(RAW_DIR)
+	for file in $(FILES); do \
+		uv run kaggle competitions download -c $(COMPETITION) -f $$file -p $(RAW_DIR); \
+	done

@@ -1,0 +1,43 @@
+[project]
+name = "hm-recsys"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Bethel", email = "bethelcletus87@gmail.com" }
+]
+requires-python = ">=3.10,<3.12"
+dependencies = [
+    "duckdb>=1.5.6",
+    "faiss-cpu>=1.16.0",
+    "fastapi>=0.162.4",
+    "implicit>=0.7.3",
+    "ipykernel>=7.3.0",
+    "lightgbm>=4.7.0",
+    "mlflow>=3.18.0",
+    "notebook>=7.6.5",
+    "pandera>=0.36.0",
+    "polars>=2.0.0",
+    "psycopg[binary]>=3.3.8",
+    "pyarrow>=25.0.1",
+    "redis>=8.1.0",
+    "sentence-transformers>=6.3.0",
+    "uvicorn>=0.54.0",
+]
+
+[project.scripts]
+hm-recsys = "hm_recsys:main"
+
+[build-system]
+requires = ["uv_build>=0.12.21,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+required-environments = [
+    "sys_platform == 'darwin' and platform_machine == 'x86_64'",
+]
+
+[dependency-groups]
+dev = [
+    "kaggle>=1.7.4.5",
+]
